@@ -1,72 +1,157 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Manasee, DevOps engineer</title>
-<meta name="claude:search" content="A one-page portfolio website for a DevOps engineer with placeholder content. Visitors jump through a pipeline-style menu to read about skills, projects, experience and contact details.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#eef3f6;--ink:#10263a;--mute:#4c6173;--line:#b9cad6;--card:#fff;--go:#0b7a5c;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1c29;--ink:#e6eef4;--mute:#9db1c2;--line:#2d4357;--card:#172838;--go:#4fd1a5;--on:#0f1c29}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f1c29;--ink:#e6eef4;--mute:#9db1c2;--line:#2d4357;--card:#172838;--go:#4fd1a5;--on:#0f1c29}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
-main{max-width:52rem;margin:auto;padding:0 1.25rem}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 .6rem}
-h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:800}h2{font-size:2rem}h3{font-size:1.2rem}
-header{padding:5rem 0 3rem}p{max-width:62ch;margin:.4rem 0}.m{color:var(--mute)}
-nav{display:flex;flex-wrap:wrap;margin-top:2.5rem;gap:.75rem 0;align-items:center}
-nav a{display:flex;gap:.5rem;align-items:center;padding:.55rem 1rem;border:2px solid var(--go);border-radius:2rem;color:var(--ink);text-decoration:none;font-weight:600;background:var(--card)}
-nav a:before{content:"✓";color:var(--go)}nav a:hover,nav a:focus-visible{background:var(--go);color:var(--on)}nav a:hover:before,nav a:focus-visible:before{color:var(--on)}
-nav i{width:1.5rem;height:2px;background:var(--go)}
-section{padding:3rem 0;border-top:1px solid var(--line)}
-dl{display:grid;grid-template-columns:10rem 1fr;gap:.6rem 1rem;margin:0}dt{font-weight:600}dd{margin:0;color:var(--mute)}
-article{background:var(--card);border-left:4px solid var(--go);padding:1.25rem;margin:1rem 0}
-.btn{display:inline-block;margin:1rem .5rem 0 0;padding:.7rem 1.2rem;background:var(--go);color:var(--on);text-decoration:none;font-weight:600;border-radius:.3rem}
-footer{padding:2rem 0;color:var(--mute)}
-@media(max-width:34rem){dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.8rem}nav i{width:.6rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevOps Engineer portfolio showcasing cloud, automation, CI/CD, and containerization skills.">
+  <title>DevOps Engineer | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120; --panel: #121c30; --text: #e8eefb; --muted: #a7b4ca;
+      --accent: #63e6be; --accent2: #79a8ff; --line: rgba(180,200,230,.15);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, Segoe UI, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 5; background: rgba(11,17,32,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .4px; font-size: 1.08rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 22px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--accent); }
+    .hero { padding: 100px 0 82px; display: grid; grid-template-columns: 1.5fr .8fr; gap: 42px; align-items: center; }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.08; margin: 15px 0 20px; letter-spacing: -2px; }
+    h1 span { color: var(--accent); }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 650px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .btn { display: inline-block; padding: 11px 19px; border-radius: 9px; font-weight: 700; border: 1px solid var(--accent); }
+    .btn.primary { color: #07151a; background: var(--accent); }
+    .btn.secondary { color: var(--text); }
+    .terminal { background: #080d18; border: 1px solid var(--line); border-radius: 15px; padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.25); font: .9rem/1.9 Consolas, monospace; color: #c6d4e9; }
+    .dots { display: flex; gap: 7px; margin-bottom: 18px; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; background: #ff6b6b; }
+    .dots i:nth-child(2) { background: #ffd166; } .dots i:nth-child(3) { background: #63e6be; }
+    .prompt { color: var(--accent); } .value { color: var(--accent2); }
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 2rem; margin: 0 0 12px; letter-spacing: -.6px; }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 22px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .taglist { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { border: 1px solid var(--line); background: var(--panel); padding: 8px 13px; border-radius: 8px; color: #d8e4f7; font-size: .9rem; }
+    .project { display: flex; flex-direction: column; min-height: 220px; }
+    .project .stack { color: var(--accent); font-size: .83rem; margin: 12px 0; }
+    .project a { color: var(--accent2); margin-top: auto; font-weight: 700; font-size: .9rem; }
+    .contact { display: flex; flex-wrap: wrap; gap: 14px; }
+    .contact a { color: var(--accent); overflow-wrap: anywhere; }
+    footer { padding: 25px 0; text-align: center; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 70px 0 55px; }
+      .grid { grid-template-columns: 1fr; }
+      .navlinks { gap: 12px; font-size: .82rem; }
+      .brand { font-size: .95rem; }
+    }
+    @media (max-width: 460px) { nav { align-items: flex-start; padding: 15px 0; flex-direction: column; } .navlinks { flex-wrap: wrap; } }
+  </style>
 </head>
 <body>
-<main>
-<header>
-<h1>Your Name</h1>
-<p>DevOps engineer. I build pipelines and infrastructure that let teams ship often and sleep at night.</p>
-<nav aria-label="Sections">
-<a href="#about">About</a><i></i><a href="#skills">Skills</a><i></i><a href="#projects">Projects</a><i></i><a href="#experience">Experience</a><i></i><a href="#contact">Contact</a>
-</nav>
-</header>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">DEV<span>OPS</span> PORTFOLIO</a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
 
-<section id="about"><h2>About</h2>
-<p>I work where development meets operations: automating releases, managing cloud infrastructure and making failures easier to spot and fix. Replace this with two or three sentences of your own story.</p></section>
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Cloud · Automation · Reliability</div>
+        <h1>Hi, I'm <span>Manasee</span><br>DevOps Engineer</h1>
+        <p class="lead">I build and automate reliable deployment workflows using cloud technologies, CI/CD pipelines, containers, and infrastructure as code. I enjoy learning, solving infrastructure challenges, and making software delivery smoother.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore Projects</a>
+          <a class="btn secondary" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="terminal" aria-label="Terminal-style skills summary">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div><span class="prompt">$</span> whoami</div>
+        <div class="value">DevOps Engineer</div>
+        <div><span class="prompt">$</span> focus --areas</div>
+        <div class="value">Cloud &amp; CI/CD</div>
+        <div class="value">Containers &amp; IaC</div>
+        <div class="value">Monitoring &amp; Automation</div>
+        <div><span class="prompt">$</span> status</div>
+        <div class="value">Always learning_</div>
+      </div>
+    </div>
 
-<section id="skills"><h2>Skills</h2>
-<dl>
-<dt>Cloud</dt><dd>AWS</dd>
-<dt>Containers</dt><dd>Docker, Kubernetes, Helm</dd>
-<dt>Infrastructure</dt><dd>Terraform, Ansible</dd>
-<dt>CI/CD</dt><dd>GitHub Actions, Jenkins</dd>
-<dt>Monitoring</dt><dd>Prometheus, Grafana</dd>
-<dt>Scripting</dt><dd>Bash, Python, Linux</dd>
-</dl></section>
+    <section id="about">
+      <div class="wrap">
+        <h2>About Me</h2>
+        <p class="sub">A practical, automation-focused approach to modern infrastructure.</p>
+        <p class="lead">I am building my career in DevOps, with hands-on learning and practical projects across Linux, AWS, Git, Docker, Kubernetes, Jenkins, and Terraform. My focus is on automating repetitive tasks, deploying applications consistently, and understanding how to operate dependable systems.</p>
+      </div>
+    </section>
 
-<section id="projects"><h2>Projects</h2>
-<p class="m">Sample projects. Swap in your real work and results.</p>
-<article><h3>Automated release pipeline</h3><p>Built a pipeline that tests, scans and deploys each merge. Add how much faster releases became.</p></article>
-<article><h3>Infrastructure as code</h3><p>Moved hand-built cloud resources into reusable Terraform modules with reviewed changes.</p></article>
-<article><h3>Monitoring and alerts</h3><p>Set up dashboards and alerts tied to what users feel. Add the effect on incident response.</p></article></section>
+    <section id="skills">
+      <div class="wrap">
+        <h2>Technical Skills</h2>
+        <p class="sub">Tools and technologies I using in hands-on projects.</p>
+        <div class="taglist">
+          <span class="tag">Linux</span><span class="tag">AWS</span><span class="tag">Git &amp; GitHub</span>
+          <span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">Ansible</span>
+          <span class="tag">CI/CD</span><span class="tag">Bash</span><span class="tag">Python</span>
+          <span class="tag">Prometheus</span><span class="tag">Grafana</span>
+        </div>
+      </div>
+    </section>
 
-<section id="experience"><h2>Experience</h2>
-<h3>DevOps engineer, Freelancer</h3>
-
-<section id="contact"><h2>Contact</h2>
-<p>Open to conversations about platform and reliability work.</p>
-<a class="btn" href="mailto:you@example.com">Email me: manaseesuuba@gmail.com</a>
-<a class="btn" href="https://github.com/">GitHub: https://github.com/manaseesuuba</a>
-<a class="btn" href="https://www.linkedin.com/">LinkedIn: www.linkedin.com/in/manasee-suuba-8b3528268</a></section>
-<footer>Manasee</footer>
-</main>
+    <section id="projects">
+      <div class="wrap">
+        <h2>Featured Projects</h2>
+        <div class="grid">
+          <article class="card project">
+            <h3>End-to-End CI/CD Pipeline Automation</h3>
+            <p>Created a practice pipeline to build, test, containerize, and deploy an application through automated stages.</p>
+            <div class="stack">Jenkins · Git · Docker · AWS</div>
+            <a href="https://github.com/" target="_blank" rel="noopener">Add GitHub repository →</a>
+          </article>
+          <article class="card project">
+            <h3>Cloud Infrastructure with Terraform</h3>
+            <p>Practiced provisioning and managing cloud resources as code, with reusable configuration and documented steps.</p>
+            <div class="stack">AWS · Terraform · Linux</div>
+            <a href="https://github.com/" target="_blank" rel="noopener">Add GitHub repository →</a>
+          </article>
+          <article class="card project">
+            <h3>Containerized Application Deployment</h3>
+            <p>Packaged an application into containers and practiced deploying and managing its services.</p>
+            <div class="stack">Docker · Docker Compose · Kubernetes</div>
+            <a href="https://github.com/" target="_blank" rel="noopener">Add GitHub repository →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="wrap">
+        <h2>Let's Connect</h2>
+        <p class="sub">Open to devops freelance projects.</p>
+        <div class="contact">
+          <span>Email: <a href="mailto:your.email@example.com">manaseesuuba@gmail.com</a></span>
+          <span>GitHub: <a href="https://github.com/yourusername" target="_blank" rel="noopener">https://github.com/manaseesuuba</a></span>
+          <span>LinkedIn: <a href="https://www.linkedin.com/in/yourusername/" target="_blank" rel="noopener">www.linkedin.com/in/manasee-suuba-8b3528268</a></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year">2027</span> Manasee Suuba · DevOps Engineer Portfolio</footer>
 </body>
 </html>
